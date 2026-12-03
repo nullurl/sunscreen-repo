@@ -5,22 +5,22 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const MAX_ENTRY_LENGTH = 199;
-const DEFAULT_OUTPUT_DIR = "/output";
+// Submission constraints for the one-line entry.
+const ENTRY = { maxLength: 199, defaultOutputDir: "/output" };
 
 const LINE =
   "Six centuries, zero sunrises — one dab of SPF 50 and brunch is finally on your calendar.";
 
-if (LINE.length < 1 || LINE.length > MAX_ENTRY_LENGTH) {
+if (LINE.length < 1 || LINE.length > ENTRY.maxLength) {
   throw new Error(
-    `entry must be 1-${MAX_ENTRY_LENGTH} characters, got ${LINE.length}`,
+    `entry must be 1-${ENTRY.maxLength} characters, got ${LINE.length}`,
   );
 }
 if (!LINE.trim()) {
   throw new Error("entry must not be only white space");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? DEFAULT_OUTPUT_DIR;
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? ENTRY.defaultOutputDir;
 const outPath = join(outDir, "entry.txt");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, LINE, "utf8");
